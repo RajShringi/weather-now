@@ -6,13 +6,14 @@ import { useState } from "react";
 export default function Navbar() {
   const [show, setShow] = useState(false);
   return (
-    <div className="p-4 sm:p-8 flex items-center justify-between">
+    <div className="py-4 sm:py-8 flex items-center justify-between">
       <Image
         src="/images/logo.svg"
         alt="logo"
-        width="160"
-        height="160"
-        className="w-auto h-auto"
+        width={160}
+        height={40}
+        className="h-auto w-40 md:w-48"
+        priority
       />
 
       <div className="relative">

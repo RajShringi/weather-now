@@ -3,7 +3,7 @@ import UnitSection from "./UnitSection";
 
 export default function UnitDropDown() {
   return (
-    <div className="absolute top-9 pt-2 right-0 w-[200px]">
+    <div className="absolute z-10 top-9 pt-2 right-0 w-[200px]">
       <div className="text-sm flex flex-col gap-2 py-1 px-2 rounded-lg bg-primary-800 ring ring-primary-600">
         <button className="py-2 px-2 text-left rounded-lg hover:bg-primary-700 cursor-pointer">
           Switch to Imperial
