@@ -5,8 +5,9 @@ import { useState } from "react";
 
 export default function Navbar() {
   const [show, setShow] = useState(false);
+
   return (
-    <div className="py-4 sm:py-8 flex items-center justify-between">
+    <div className="flex items-center justify-between">
       <Image
         src="/images/logo.svg"
         alt="logo"
