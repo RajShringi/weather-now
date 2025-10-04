@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Providers from "./providers";
+import { AppContextProvider } from "@/context/AppContext";
 
 // Bricolage Grotesque
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -32,7 +34,9 @@ export default function RootLayout({
       <body
         className={`${dmSans.variable} ${bricolageGrotesque.variable} antialiased`}
       >
-        {children}
+        <Providers>
+          <AppContextProvider>{children}</AppContextProvider>
+        </Providers>
       </body>
     </html>
   );
