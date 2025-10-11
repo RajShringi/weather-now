@@ -6,8 +6,9 @@ import DailyForecast from "./DailyForecast";
 import HourlyForecast from "./HourlyForecast";
 
 export default function WeatherReport() {
-  const { error, cities } = useApp();
-  if (cities.length === 0) {
+  // Here I have to show the error state
+  const { citiesError, cities } = useApp();
+  if (cities && cities.length === 0) {
     return (
       <div className="text-center">
         <h3 className="font-bold text-2xl">No search results found!</h3>

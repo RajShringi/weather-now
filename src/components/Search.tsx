@@ -2,12 +2,37 @@
 
 import Image from "next/image";
 import { useApp } from "@/hooks/useApp";
+import { useState } from "react";
+import { CityType } from "@/context/AppContext";
 
 export default function Search() {
-  const { place, setPlace, cities, isLoading, error } = useApp();
+  const { place, setPlace, cities, citiesLoading, setSelectedCity } = useApp();
+
+  const [showSuggestions, setShowSuggestions] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!cities) return;
+    const city = {
+      id: cities[0].id,
+      name: cities[0].name,
+      country: cities[0].country,
+      admin1: cities[0].admin1,
+      latitude: cities[0].latitude,
+      longitude: cities[0].longitude,
+    };
+    handleCityClick(city);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPlace(e.target.value);
+    setShowSuggestions(true);
+  };
+
+  const handleCityClick = (city: CityType) => {
+    setSelectedCity(city);
+    setPlace([city.name, city.admin1, city.country].filter(Boolean).join(", "));
+    setShowSuggestions(false);
   };
 
   return (
@@ -31,24 +56,27 @@ export default function Search() {
             name="place"
             value={place}
             placeholder="search for a place..."
-            onChange={(e) => setPlace(e.target.value)}
+            onChange={handleInputChange}
             className="w-full pl-12 p-3 bg-primary-800 rounded-lg outline-primary-0 focus:outline-2 hover:bg-primary-700"
           ></input>
 
-          {cities.length > 0 && (
+          {showSuggestions && cities && (
             <div className="absolute w-full top-15 bg-primary-800 rounded-xl p-4">
-              {cities.map((city: any) => (
+              {cities.map((city) => (
                 <div
+                  onClick={() => handleCityClick(city)}
                   key={city.id}
                   className="py-2 px-3 cursor-pointer hover:ring ring-primary-600 hover:bg-primary-700 rounded-xl"
                 >
-                  {city.name}, {city.admin1}, {city.country}
+                  {[city.name, city.admin1, city.country]
+                    .filter(Boolean)
+                    .join(", ")}
                 </div>
               ))}
             </div>
           )}
 
-          {isLoading && (
+          {citiesLoading && (
             <div className="absolute w-full top-15 bg-primary-800 rounded-xl p-4">
               <div className="flex gap-2 items-center">
                 <Image
@@ -63,7 +91,10 @@ export default function Search() {
             </div>
           )}
         </div>
-        <button className="w-full sm:w-auto p-3 px-6 bg-secondary-500 rounded-xl focus:outline-2 outline-secondary-500 outline-offset-2 hover:bg-secondary-700 cursor-pointer">
+        <button
+          className="w-full sm:w-auto p-3 px-6 bg-secondary-500 rounded-xl focus:outline-2 outline-secondary-500 outline-offset-2 hover:bg-secondary-700 cursor-pointer disabled:bg-primary-300 disabled:opacity-50"
+          disabled={citiesLoading}
+        >
           Search
         </button>
       </form>
