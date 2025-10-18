@@ -22,9 +22,6 @@ export const fetchWeather = async (lat: number, long: number) => {
   const response = responses[0];
 
   // Attributes for timezone and location
-  const latitude = response.latitude();
-  const longitude = response.longitude();
-  const elevation = response.elevation();
   const utcOffsetSeconds = response.utcOffsetSeconds();
 
   const current = response.current()!;

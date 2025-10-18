@@ -13,6 +13,8 @@ export default function SelectDay({
   selected: string | null;
   setSelected: (day: string) => void;
 }) {
+  const [show, setShow] = useState(false);
+
   if (weatherDataLoading) {
     return (
       <div>
@@ -31,8 +33,6 @@ export default function SelectDay({
       </div>
     );
   }
-
-  const [show, setShow] = useState(false);
 
   return (
     <div>

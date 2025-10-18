@@ -5,7 +5,11 @@ export const fetchCities = async (city: string) => {
     );
     if (!responses.ok) throw new Error("Failed to fetch cities");
     return await responses.json();
-  } catch (error) {
-    throw new Error("Failed to fetch cities");
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      console.log("Failed to fetch cities", error.message);
+      return;
+    }
+    console.log("Failed to fetch cities", error);
   }
 };

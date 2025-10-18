@@ -14,9 +14,10 @@ export default function UnitSection({
   return (
     <div className="flex flex-col gap-2">
       <h6 className="text-primary-300 text-xs px-2">{title}</h6>
-      {options.map((opt) => {
+      {options.map((opt, index) => {
         return (
           <div
+            key={index}
             className={`flex items-center justify-between py-2 px-2 rounded-lg ${
               opt.unit === unit ? "bg-primary-700" : ""
             }`}

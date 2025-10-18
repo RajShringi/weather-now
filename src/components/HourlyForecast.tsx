@@ -2,17 +2,20 @@
 import { useApp } from "@/hooks/useApp";
 import HourForecast from "./HourForecast";
 import SelectDay from "./SelectDay";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function HourlyForecast() {
   const { weatherData, weatherDataLoading } = useApp();
-  const uniqueDays = [
-    ...new Set(
-      weatherData?.hourly.time.map((t) =>
-        t.toLocaleDateString("en-US", { weekday: "long" })
-      )
-    ),
-  ];
+  const uniqueDays = useMemo(() => {
+    if (!weatherData?.hourly?.time) return [];
+    return [
+      ...new Set(
+        weatherData.hourly.time.map((t) =>
+          t.toLocaleDateString("en-US", { weekday: "long" })
+        )
+      ),
+    ];
+  }, [weatherData?.hourly?.time]);
 
   const [selected, setSelected] = useState<string | null>(null);
 

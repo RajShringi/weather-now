@@ -37,7 +37,9 @@ export default function Search() {
 
   return (
     <div className="flex flex-col gap-8 sm:items-center justify-center">
-      <h1 className="text-5xl text-center">How's the sky looking today?</h1>
+      <h1 className="text-5xl text-center">
+        How&apos;s the sky looking today?
+      </h1>
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 items-center sm:justify-center w-auto sm:w-xl sm:flex-row relative"

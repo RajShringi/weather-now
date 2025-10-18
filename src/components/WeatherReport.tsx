@@ -7,7 +7,7 @@ import HourlyForecast from "./HourlyForecast";
 
 export default function WeatherReport() {
   // Here I have to show the error state
-  const { citiesError, cities } = useApp();
+  const { cities } = useApp();
   if (cities && cities.length === 0) {
     return (
       <div className="text-center">
